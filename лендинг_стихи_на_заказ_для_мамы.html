@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Стихи на заказ — тёплые слова для любого события</title>
+  <meta name="description" content="Напишу трогательные стихи на заказ: день рождения, юбилей, свадьба, признание в любви, выпускной и другие события." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🖋️</text></svg>">
+  <style>
+    :root{
+      --bg1:#fde7d6; /* персик */
+      --bg2:#fff3e8; /* крем */
+      --ink:#3b2b24; /* тёмно-коричневый */
+      --accent:#ce9b62; /* золотистый */
+      --rose:#f2c3b1;
+      --card:#fffaf5;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink);
+      background: radial-gradient(1200px 800px at 20% 0%, var(--bg1), transparent 60%),
+                  radial-gradient(1200px 800px at 90% 20%, #ffd7b8, transparent 55%),
+                  linear-gradient(180deg, var(--bg2), #fff);
+      background-attachment: fixed;
+    }
+    .container{width:min(1100px, 92%); margin:0 auto}
+    header{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.6); backdrop-filter:saturate(140%) blur(8px); border-bottom:1px solid #f1e6db}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    .brand em{font-family:"Playfair Display", serif; font-size:20px; letter-spacing:.2px}
+    .brand .logo{width:36px; height:36px; border-radius:12px; background:conic-gradient(from 210deg, #fff 0 10%, var(--rose) 10% 55%, #ffe3cc 55% 100%); box-shadow:0 6px 18px rgba(0,0,0,.08); display:grid; place-items:center}
+    .brand .logo svg{width:22px; height:22px; color:var(--ink)}
+    .nav a{color:var(--ink); text-decoration:none; font-weight:600; padding:10px 14px; border-radius:12px}
+    .nav a:hover{background:#fff3;}
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center; padding:48px 0 24px}
+    @media (max-width:860px){ .hero{grid-template-columns:1fr; padding:28px 0 8px}}
+    .h-title{font-family:"Playfair Display",serif; font-weight:700; line-height:1.05; font-size:clamp(32px, 5.3vw, 60px)}
+    .h-sub{margin-top:14px; font-size:clamp(14px, 1.8vw, 18px); color:#6a554a}
+    .cta{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap}
+    .btn{appearance:none; border:0; border-radius:16px; padding:14px 18px; font-weight:700; cursor:pointer; transition:.2s transform,.2s box-shadow; box-shadow:0 10px 18px rgba(0,0,0,.08)}
+    .btn.primary{background:linear-gradient(180deg, #f8ddc6, #f2caa8); color:#2a1f1a; border:1px solid #e8b78d}
+    .btn.ghost{background:#fff; color:#2a1f1a; border:1px solid #eadcd0}
+    .btn:hover{transform:translateY(-2px)}
+    .trust{display:flex; gap:18px; margin-top:18px; flex-wrap:wrap; color:#7b675d; font-size:14px}
+
+    /* Визуальная карточка (стиль WB) */
+    .mock-card{position:relative; background:var(--card); border-radius:22px; padding:26px; box-shadow:0 30px 70px rgba(58,40,30,.15); border:1px solid #f1e6db}
+    .sheet{position:relative; background:#fffdf8; border-radius:12px; padding:22px 20px; box-shadow:0 12px 24px rgba(0,0,0,.1); border:1px solid #f1ebe1; transform:rotate(-2deg)}
+    .poem{font-family:"Marck Script", cursive; font-size:26px; line-height:1.25; color:#3a2c25; white-space:pre-line}
+    .pen{position:absolute; right:16px; bottom:-8px; width:140px; transform:rotate(8deg)}
+    .pen svg{filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+
+    .Occ{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .chip{padding:8px 12px; border-radius:999px; border:1px solid #efd7c2; background:#fff7f0; font-size:13px}
+
+    section{padding:52px 0}
+    .sec-title{font-family:"Playfair Display",serif; font-size:30px; margin:0 0 18px}
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{background:#fffaf5; border:1px solid #f1e6db; border-radius:20px; padding:18px; box-shadow:0 10px 28px rgba(0,0,0,.06)}
+    .card h3{margin:8px 0 6px; font-size:18px}
+    .card p{margin:0; color:#6a554a}
+
+    .form{display:grid; gap:12px; background:#fff; border:1px solid #f1e6db; border-radius:20px; padding:18px; box-shadow:0 10px 28px rgba(0,0,0,.06)}
+    .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    @media (max-width:700px){.row{grid-template-columns:1fr}}
+    input, textarea, select{width:100%; border:1px solid #eadcd0; background:#fff; border-radius:14px; padding:12px 14px; font:inherit}
+    textarea{min-height:110px; resize:vertical}
+    .small{font-size:12px; color:#78665c}
+
+    footer{padding:28px 0 60px; color:#6a554a; text-align:center}
+    .socials{display:flex; justify-content:center; gap:12px; margin-top:8px}
+    .socials a{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid #eadcd0; background:#fff}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 20l5.5-1.1 9.7-9.7a2.1 2.1 0 10-3-3l-9.7 9.7L4 20zM14.2 6.8l3 3"/></svg>
+        </div>
+        <em>Стихи на заказ</em>
+      </div>
+      <nav>
+        <a href="#features">Преимущества</a>
+        <a href="#samples">Примеры</a>
+        <a href="#order">Оформить</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1 class="h-title">Тёплые стихи,\nнаписанные с душой</h1>
+        <p class="h-sub">День рождения, юбилей, свадьба, признание в любви, выпускной и другие события. Подробно уточняю историю, стиль и пожелания — текст получается личным и трогательным.</p>
+        <div class="cta">
+          <a class="btn primary" href="#order">Оформить заказ</a>
+          <a class="btn ghost" href="#samples">Посмотреть примеры</a>
+        </div>
+        <div class="trust">
+          <span>★ ★ ★ ★ ★  — довольные клиенты</span>
+          <span>⏱️ Готовность от 24 часов</span>
+          <span>📝 Разные стили: лирика, юмор, торжественный</span>
+        </div>
+      </div>
+
+      <!-- Визуальная карточка товара -->
+      <div class="mock-card" aria-label="Визуальная карточка товара">
+        <h2 style="font-family:'Playfair Display',serif; margin:0 0 14px; font-size:28px">СТИХИ НА ЗАКАЗ</h2>
+        <div class="sheet">
+          <div class="poem" aria-label="Короткий фрагмент стиха">Тепло души в словах храню,\nДля счастья строки вам дарю.</div>
+          <div class="pen" aria-hidden="true">
+            <!-- Перо/ручка (SVG) -->
+            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e7c08d"/>
+                  <stop offset="1" stop-color="#b67a3f"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#g)" d="M452 60c-36 0-191 155-236 214-10 12-24 35-34 48l-93 35 34-94c13-10 36-24 48-34C297 101 452-36 452 60z"/>
+              <path fill="#513a2e" d="M88 357l67-25-42 68-37 12z"/>
+              <circle cx="380" cy="132" r="10" fill="#6c4c36"/>
+            </svg>
+          </div>
+        </div>
+        <div class="Occ" aria-label="Поводы">
+          <span class="chip">День рождения</span>
+          <span class="chip">Юбилей</span>
+          <span class="chip">Свадьба</span>
+          <span class="chip">Признание в любви</span>
+          <span class="chip">Выпускной</span>
+          <span class="chip">Профессиональный праздник</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="sec-title">Почему заказывают у нас</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Личный подход</h3>
+          <p>Собираю детали о человеке и событии, чтобы стих получился по‑настоящему вашим.</p>
+        </article>
+        <article class="card">
+          <h3>Чистая подача</h3>
+          <p>Без штампов и клише — живые образы, ясный ритм, аккуратная рифма.</p>
+        </article>
+        <article class="card">
+          <h3>Правки включены</h3>
+          <p>Две волны правок по вашим комментариям — пока не скажете «вот это оно!»</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="samples">
+      <h2 class="sec-title">Небольшие примеры</h2>
+      <div class="grid">
+        <div class="card"><h3>Тёплая лирика</h3><p>Ты — свет в окне моей весны,\nВ тебе умеют жить мечты…</p></div>
+        <div class="card"><h3>Юмор</h3><p>Пусть торт не треснет от свечей,\nА счастье — только горячей!</p></div>
+        <div class="card"><h3>Торжественный</h3><p>Пускай успех ведёт вперёд,\nИ честь, и совесть рядом ждут.</p></div>
+      </div>
+      <p class="small" style="margin-top:10px">* Полные тексты присылаются в личные сообщения после оформления заказа.</p>
+    </section>
+
+    <section id="order">
+      <h2 class="sec-title">Оформить заказ</h2>
+      <form class="form" id="orderForm">
+        <div class="row">
+          <div>
+            <label class="small">Ваше имя</label>
+            <input required name="name" placeholder="Как к вам обращаться" />
+          </div>
+          <div>
+            <label class="small">Контакт</label>
+            <input required name="contact" placeholder="Телеграм @username или телефон" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label class="small">Повод</label>
+            <select name="occasion" required>
+              <option value="День рождения">День рождения</option>
+              <option value="Юбилей">Юбилей</option>
+              <option value="Свадьба">Свадьба</option>
+              <option value="Признание в любви">Признание в любви</option>
+              <option value="Выпускной">Выпускной</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </div>
+          <div>
+            <label class="small">Желаемый стиль</label>
+            <select name="style" required>
+              <option>Лирика</option>
+              <option>Юмор</option>
+              <option>Торжественный</option>
+              <option>Нейтральный</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="small">Кого поздравляем? Что важно упомянуть?</label>
+          <textarea name="details" placeholder="Имя, увлечения, профессия, смешные истории, тёплые факты…"></textarea>
+        </div>
+        <div class="cta">
+          <button class="btn primary" type="submit">Отправить заявку</button>
+          <button class="btn ghost" type="button" id="copyBrief">Скопировать бриф</button>
+        </div>
+        <p class="small" id="formMsg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> Стихи на заказ. Все права защищены.</div>
+      <div class="socials" aria-label="Контакты">
+        <a href="https://t.me/" target="_blank" rel="noopener">💬 Telegram</a>
+        <a href="https://wa.me/" target="_blank" rel="noopener">🟢 WhatsApp</a>
+        <a href="mailto:poetry@example.com">✉️ Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const y=document.getElementById('year'); y.textContent=new Date().getFullYear();
+
+    // Сохранение заявки в localStorage и «отправка» в мессенджер (копирование текста)
+    const f=document.getElementById('orderForm');
+    const msg=document.getElementById('formMsg');
+    f.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data=Object.fromEntries(new FormData(f).entries());
+      localStorage.setItem('poemOrderDraft', JSON.stringify(data));
+      const text = `Заявка на стих:\nИмя: ${data.name}\nКонтакт: ${data.contact}\nПовод: ${data.occasion}\nСтиль: ${data.style}\nДетали: ${data.details?.trim()||'-'}`;
+      navigator.clipboard.writeText(text).then(()=>{
+        msg.textContent='Черновик заявки скопирован. Вставьте сообщение в Telegram/WhatsApp и отправьте.';
+        msg.style.color='#2f7d39';
+      }).catch(()=>{
+        msg.textContent='Черновик не удалось скопировать. Пролистайте ниже и нажмите «Скопировать бриф». ';
+        msg.style.color='#a4472e';
+      });
+    });
+
+    // Кнопка «Скопировать бриф»
+    document.getElementById('copyBrief').addEventListener('click', ()=>{
+      const raw = localStorage.getItem('poemOrderDraft');
+      const data = raw? JSON.parse(raw) : Object.fromEntries(new FormData(f).entries());
+      const text = `Заявка на стих:\nИмя: ${data.name||'-'}\nКонтакт: ${data.contact||'-'}\nПовод: ${data.occasion||'-'}\nСтиль: ${data.style||'-'}\nДетали: ${(data.details||'-').toString().trim()}`;
+      navigator.clipboard.writeText(text).then(()=>{
+        msg.textContent='Бриф скопирован. Вставьте его в чат и отправьте.';
+        msg.style.color='#2f7d39';
+      });
+    });
+  </script>
+</body>
+</html>
